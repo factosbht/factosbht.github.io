@@ -19,7 +19,7 @@ a{color:inherit}
 header{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff}
 header .wrap{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.02em;text-decoration:none;margin-right:auto}
-.brand img{width:44px;height:44px;object-fit:contain}
+.brand img{height:52px;width:auto;aspect-ratio:600/566;flex:none;display:block}
 nav{display:flex;gap:2px;overflow-x:auto;max-width:100%;scrollbar-width:none}
 nav a{flex:none;padding:10px 13px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;min-height:44px;display:flex;align-items:center;white-space:nowrap}
 nav a.hi{background:var(--pink);color:#fff}
@@ -215,7 +215,7 @@ footer img{width:64px}
 </head>
 <body>
 <header><div class="wrap">
-  <a class="brand" href="#historia"><img src="img/logo.png" alt="Símbolo do Factos BHT"><span>FACTOS BHT</span></a>
+  <a class="brand" href="#historia"><img src="img/logo-hdr.png" alt="Símbolo do Factos BHT" width="55" height="52"><span>FACTOS BHT</span></a>
   <nav aria-label="Secções">
     <a href="#historia" data-v="historia">História</a>
     <a href="#noticias" data-v="noticias">Notícias e jogos</a>
