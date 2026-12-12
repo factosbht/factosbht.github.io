@@ -88,6 +88,8 @@ nav a[aria-current=page]{background:#fff;color:var(--deep)}
 .ord{max-width:560px;max-height:92vh;overflow:auto}
 .ord form{all:unset;display:grid;gap:12px;margin-top:10px}
 .ord .r2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.ord .chk{display:flex;align-items:center;gap:8px;font-weight:700;cursor:pointer}.ord .chk input{width:18px;height:18px;accent-color:var(--pink)}
+.ord [hidden]{display:none!important}
 .ord hr{border:0;border-top:1px solid var(--line);margin:4px 0}
 .ord label{display:grid;gap:4px;font-weight:600;font-size:14.5px}
 .ord h3{margin-bottom:4px}
@@ -338,7 +340,7 @@ footer img{width:64px}
   <section class="page-h"><div class="wrap"><h1>Loja</h1><p>Veste as cores do Factos e ajuda a equipa a chegar mais longe.</p></div></section>
   <section class="band"><div class="wrap">
     <div class="grid3" id="shop"></div>
-    <p class="note">Cada equipamento inclui camisola e calções, com nome e número à escolha. Preço sob consulta: depois de enviares a encomenda, o clube entra em contacto contigo para confirmar e combinar o pagamento.</p>
+    <p class="note">Podes encomendar só a camisola ou adicionar os calções, com nome e número à escolha. Preço sob consulta: depois de enviares a encomenda, o clube entra em contacto contigo para confirmar e combinar o pagamento.</p>
   </div></section>
   <section class="cta"><div class="wrap"><h2>Mais do que uma camisola: torna-te sócio.</h2><a class="btn key" href="#socios">Ser sócio</a></div></section>
 </div>
@@ -422,7 +424,8 @@ footer img{width:64px}
   <form id="ordf" novalidate>
     <input type="hidden" name="Equipamento" id="ord-eq">
     <div class="r2"><label>Tamanho da camisola<select name="Tamanho camisola" required><option value="">Escolhe</option><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option></select></label>
-    <label>Tamanho dos calções<select name="Tamanho calções" required><option value="">Escolhe</option><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option></select></label></div>
+    <label id="ord-cal" hidden>Tamanho dos calções<select name="Tamanho calções" required disabled><option value="">Escolhe</option><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option></select></label></div>
+    <label class="chk"><input type="checkbox" id="ord-addcal"> Adicionar calções</label>
     <div class="r2"><label>Nome nas costas<input name="Nome nas costas" maxlength="14" placeholder="Opcional"></label>
     <label>Número<input name="Número" inputmode="numeric" maxlength="2" pattern="[0-9]{1,2}" placeholder="Opcional"></label></div>
     <label>Quantidade<input name="Quantidade" type="number" min="1" max="20" value="1" required></label>
@@ -493,19 +496,22 @@ spEl.addEventListener('click',e=>{const b=e.target.closest('button');if(b)openSp
 document.getElementById('sp-x').onclick=closeSp;
 ov.addEventListener('click',e=>{if(e.target===ov)closeSp()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden)closeSp()});
-const kits=[["eq-rosa","Equipamento rosa","Camisola rosa e branca com calções pretos."],["eq-preto","Equipamento preto","Camisola preta com padrão em cinzento e calções pretos."],["eq-azul","Equipamento azul","Camisola em degradé azul e calções pretos."]];
+const kits=[["eq-rosa","Equipamento rosa","Camisola rosa e branca. Calções pretos opcionais."],["eq-preto","Equipamento preto","Camisola preta com padrão em cinzento. Calções pretos opcionais."],["eq-azul","Equipamento azul","Camisola em degradé azul. Calções pretos opcionais."]];
 const ORDER_EMAIL="factosbht@gmail.com";
-document.getElementById('shop').innerHTML=kits.map(([f,n,d],i)=>`<article class="card prod"><div class="pic"><img src="img/${f}.jpg" alt="${n} do Factos BHT, frente e costas" loading="lazy"></div><div class="in"><h3>${n}</h3><p>${d} Inclui camisola e calções.</p><span class="price">Preço sob consulta</span><button class="btn" type="button" data-k="${i}">Encomendar</button></div></article>`).join('');
+document.getElementById('shop').innerHTML=kits.map(([f,n,d],i)=>`<article class="card prod"><div class="pic"><img src="img/${f}.jpg" alt="${n} do Factos BHT, frente e costas" loading="lazy"></div><div class="in"><h3>${n}</h3><p>${d}</p><span class="price">Preço sob consulta</span><button class="btn" type="button" data-k="${i}">Encomendar</button></div></article>`).join('');
 const oov=document.getElementById('ordov'),of=document.getElementById('ordf'),oerr=document.getElementById('ord-err'),odone=document.getElementById('ord-done');let obtn=null;
 const closeOrd=()=>{oov.hidden=true;obtn&&obtn.focus()};
+const ocal=document.getElementById('ord-cal'),oadd=document.getElementById('ord-addcal');
+const setCal=on=>{oadd.checked=on;ocal.hidden=!on;ocal.querySelector('select').disabled=!on};
+oadd.addEventListener('change',()=>{setCal(oadd.checked);if(oadd.checked)ocal.querySelector('select').focus()});
 document.getElementById('shop').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;obtn=b;const n=kits[+b.dataset.k][1];
-  document.getElementById('ord-t').textContent=n;document.getElementById('ord-eq').value=n;of.hidden=false;odone.hidden=true;oerr.textContent='';oov.hidden=false;of.querySelector('select').focus()});
+  document.getElementById('ord-t').textContent=n;document.getElementById('ord-eq').value=n;of.reset();setCal(false);of.hidden=false;odone.hidden=true;oerr.textContent='';oov.hidden=false;of.querySelector('select').focus()});
 document.getElementById('ord-x').onclick=closeOrd;oov.addEventListener('click',e=>{if(e.target===oov)closeOrd()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!oov.hidden)closeOrd()});
 of.addEventListener('submit',async e=>{e.preventDefault();
   if(!of.checkValidity()){const bad=of.querySelector(':invalid');oerr.textContent='Falta preencher: '+(bad.closest('label')?.firstChild.textContent.trim()||'');bad.focus();return}
   oerr.textContent='';const go=document.getElementById('ord-go');go.disabled=true;go.textContent='A enviar…';
-  const data=Object.fromEntries(new FormData(of));data._subject='Nova encomenda: '+data.Equipamento;data._template='table';
+  const data=Object.fromEntries(new FormData(of));const tem=oadd.checked;const d2={Equipamento:data.Equipamento,'Peças':tem?'Camisola + calções':'Só camisola'};for(const k in data)if(k!=='Equipamento')d2[k]=data[k];Object.keys(data).forEach(k=>delete data[k]);Object.assign(data,d2);data._subject='Nova encomenda: '+data.Equipamento+' ('+data['Peças'].toLowerCase()+')';data._template='table';
   const lines=Object.entries(data).filter(([k])=>!k.startsWith('_')).map(([k,v])=>k+': '+(v||'—')).join('\n');
   let ok=false;try{const r=await fetch('https://formsubmit.co/ajax/'+ORDER_EMAIL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});ok=r.ok}catch(err){}
   go.disabled=false;go.textContent='Enviar encomenda';of.hidden=true;odone.hidden=false;odone.replaceChildren();
