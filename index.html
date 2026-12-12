@@ -478,7 +478,7 @@ const drawGal=y=>{
 chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b)drawGal(b.textContent)});
 drawGal("Todas");
 const plantel=[[2,"Pedro Sousa"],[11,"Manuel Areia"],[13,"Luis Neves"],[18,"Tiago Sousa"],[26,"Gustavo Rato"],[37,"João Sousa"],[45,"Raul Soares"],[46,"Diogo Monteiro"],[47,"João Almeida"],[69,"Gonçalo Soares"],[79,"Manuel Santos"],[94,"Rafael Batista"]];
-const fotos={13:'at-13.jpg',26:'at-26b.jpg'};
+const fotos={13:'at-13.jpg',26:'at-26b.jpg',46:'at-46.jpg',79:'at-79.jpg',94:'at-94.jpg'};
 document.getElementById('roster').innerHTML=plantel.map(([n,a])=>`<div class="ath"><div class="pic">${fotos[n]?`<img src="img/${fotos[n]}" alt="${a}, número ${n}" loading="lazy">`:`<span>${n}</span>`}</div><div class="nm"><b>${n}</b><span>${a}</span></div></div>`).join('');
 
 const sps=[
