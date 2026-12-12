@@ -484,10 +484,10 @@ document.getElementById('roster').innerHTML=plantel.map(([n,a])=>`<div class="at
 
 const sps=[
  {t:1,n:"Godmota",img:"godmota.png",inv:1,url:"https://www.instagram.com/godmota/",s:"Patrocinador 2026",d:"Descrição provisória. Conta aqui em duas ou três frases o que faz a Godmota, onde está e porque apoia o Factos."},
- {t:2,n:"Marçal",img:"marcal.png",inv:1,url:"https://www.instagram.com/marcal_homedecorproducts/",s:"Decoração para casa · Patrocinador 2026",d:"A Marçal apresenta-se como marca de produtos de decoração para casa (Home Decor Products). Texto provisório, a confirmar com a empresa."},
- {t:2,n:"For Great Events",img:"fge.png",url:"https://www.instagram.com/forgreatevents/",s:"Eventos · Patrocinador 2026",d:"A For Great Events trabalha na área dos eventos. Texto provisório, a confirmar com a empresa."},
- {t:3,n:"Bravifaster",txt:1,s:"Automóveis · Importação · Patrocinador 2026",sub:"Automóveis · Importação",d:"A Bravifaster dedica-se à importação de automóveis. Texto provisório, a confirmar com a empresa."},
- {t:3,n:"Latitude Crucial",img:"latitude.png",url:"https://www.instagram.com/latitudecrucial/",s:"Patrocinador 2026",d:"Descrição provisória. Conta aqui em duas ou três frases o que faz a Latitude Crucial e como apoia a equipa."}];
+ {t:2,n:"Marçal",img:"marcal.svg",url:"https://marcal.pt/pt/",s:"Decoração de interiores · Porto, desde 1948",d:"A Marçal é uma marca portuguesa, sediada no Porto, que fabrica varões e calhas para cortinas e outros produtos de decoração de interiores desde 1948. Hoje desenha soluções para cortinas, escadas e casas de banho, com a assinatura Home Decor Products."},
+ {t:2,n:"For Great Events",img:"fge.png",url:"https://www.forgreatevents.com/",s:"Produção de eventos 360º · Matosinhos",d:"A For Great Events é uma empresa de Matosinhos especializada em produção de eventos 360º: cria, planeia e produz eventos à medida, do conceito à execução final. Trata de som, luz, palco, audiovisuais e cenografia, e trabalha em eventos corporativos, desportivos e grandes produções."},
+ {t:3,n:"Bravifaster",txt:1,s:"Comércio automóvel · Vila Nova de Gaia",sub:"Automóveis · Importação",d:"A Bravifaster é uma empresa de Vila Nova de Gaia dedicada ao comércio de veículos automóveis ligeiros, incluindo a importação de automóveis. Está no mercado há cerca de três anos."},
+ {t:3,n:"Latitude Crucial",img:"latitude.png",url:"https://latitudecrucial.pt/",s:"Topografia e apoio à engenharia · Vila Nova de Gaia",d:"A Latitude Crucial presta serviços de topografia e apoio à engenharia: levantamentos topográficos, medição e correção de áreas de terrenos. Sediada em Vila Nova de Gaia, junta mais de 20 anos de experiência e trabalha em projetos por todo o país, em colaboração com algumas das empresas de referência do setor."}];
 const spEl=document.getElementById('spons'),ov=document.getElementById('spov');
 const logoHtml=p=>p.txt?`<span class="wm"><b>${p.n}</b>${p.sub?`<small>${p.sub}</small>`:''}</span>`:`<img src="img/${p.img}" alt="${p.n}" loading="lazy"${p.inv?' style="filter:brightness(0) invert(1)"':''}>`;
 const tiers=[1,2,3];
@@ -497,7 +497,7 @@ const openSp=(i,b)=>{const p=sps[i];lastBtn=b;
   const im=document.getElementById('sp-img');im.hidden=!!p.txt;if(!p.txt){im.src='img/'+p.img;im.style.filter=p.inv?'brightness(0) invert(1)':''}
   let wm=document.querySelector('.sp-logo .wm');if(!wm){wm=document.createElement('span');wm.className='wm';im.after(wm)}wm.innerHTML=p.txt?logoHtml(p).replace(/^<span class="wm">|<\/span>$/g,''):'';wm.hidden=!p.txt;
   document.getElementById('sp-t').textContent=p.n;document.getElementById('sp-s').textContent=p.s;document.getElementById('sp-d').textContent=p.d;
-  document.getElementById('sp-a').innerHTML=p.url?`<a class="btn" href="${p.url}">Ver no Instagram</a>`:'<span>Link do site a acrescentar</span>';
+  document.getElementById('sp-a').innerHTML=p.url?`<a class="btn" href="${p.url}" target="_blank" rel="noopener">${p.url.includes('instagram.com')?'Ver no Instagram':'Visitar o site'}</a>`:'';
   ov.hidden=false;document.getElementById('sp-x').focus();};
 const closeSp=()=>{ov.hidden=true;lastBtn&&lastBtn.focus()};
 spEl.addEventListener('click',e=>{const b=e.target.closest('button');if(b)openSp(+b.dataset.i,b)});
