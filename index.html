@@ -31,6 +31,13 @@ nav a[aria-current=page]{background:#fff;color:var(--deep)}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
 .card .in{padding:18px 20px 22px}
+.ig-h{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:18px}.ig-h h2{margin:0}
+.igp{display:block;color:inherit;text-decoration:none}.igp:hover h3,.igp:hover .cap{text-decoration:underline}
+.igp>.ph-img{position:relative}.igp img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
+.igp .tag{position:absolute;top:10px;right:10px;background:rgba(8,43,92,.85);color:#fff;font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px}
+.igp .cap{margin:6px 0 0;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.ig-empty{grid-column:1/-1;text-align:center;padding:34px 22px}
+
 .card h3{margin:4px 0 8px;font-size:19px;line-height:1.25}
 .card p{margin:0;font-size:15.5px}
 .meta{font-size:13.5px;font-weight:700;color:var(--pink)}
@@ -280,6 +287,10 @@ footer img{width:64px}
       <article class="card"><img src="img/equipa-2025.jpg" alt="Plantel do Factos" loading="lazy"><div class="in"><span class="meta">16 de janeiro de 2026</span><h3>Nasce a Associação Desportiva Factos BHT</h3><p>Os sócios fundadores aprovam os estatutos e o Factos passa a ter estrutura própria, com sede em Esposende.</p></div></article>
     </div>
     <p class="note">Notícias tiradas do Instagram @factos_bht e dos documentos do clube. As fotos de cada notícia são provisórias.</p>
+  </div></section>
+  <section class="band"><div class="wrap">
+    <div class="ig-h"><h2>Do nosso Instagram</h2><a class="btn" href="https://www.instagram.com/factos_bht/" target="_blank" rel="noopener">Seguir @factos_bht</a></div>
+    <div class="grid3" id="igfeed"></div>
   </div></section>
   <section class="band sand"><div class="wrap two">
     <div>
@@ -539,6 +550,28 @@ addEventListener('hashchange',show);show();
 
 
 }
+
+/* Instagram: posts recentes. Cola aqui o endereço do feed JSON do Behold (behold.so) */
+const IG_FEED="";
+(function(){
+  const box=document.getElementById('igfeed');if(!box)return;
+  const esc=t=>String(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const empty=()=>{box.innerHTML='<div class="card ig-empty"><h3>Os posts mais recentes do Instagram aparecem aqui</h3><p>Enquanto isso, vê tudo o que publicamos em <a href="https://www.instagram.com/factos_bht/" target="_blank" rel="noopener">@factos_bht</a>.</p></div>';};
+  if(!IG_FEED){empty();return;}
+  const fmt=d=>{try{return new Date(d).toLocaleDateString('pt-PT',{day:'numeric',month:'long',year:'numeric'})}catch(e){return''}};
+  fetch(IG_FEED).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{
+    const ps=(j.posts||[]).slice(0,6);if(!ps.length)return empty();
+    box.innerHTML=ps.map(p=>{
+      const sz=p.sizes&&(p.sizes.medium||p.sizes.large||p.sizes.small);
+      const img=(sz&&sz.mediaUrl)||p.thumbnailUrl||p.mediaUrl||'';
+      const cap=(p.prunedCaption||p.caption||'').replace(/[\u{1D400}-\u{1D7FF}]/gu,c=>c.normalize('NFKC')).normalize('NFC');
+      const first=cap.split(/\n/).find(l=>l.trim())||'Publicação no Instagram';
+      const rest=cap.slice(cap.indexOf(first)+first.length).trim();
+      const tag=p.mediaType==='VIDEO'?(p.isReel?'Reel':'Vídeo'):p.mediaType==='CAROUSEL_ALBUM'?'Álbum':'';
+      return '<article class="card"><a class="igp" href="'+esc(p.permalink)+'" target="_blank" rel="noopener"><div class="ph-img">'+(img?'<img src="'+esc(img)+'" alt="'+esc(p.altText||first)+'" loading="lazy">':'')+(tag?'<span class="tag">'+tag+'</span>':'')+'</div><div class="in"><span class="meta">'+fmt(p.timestamp)+'</span><h3>'+esc(first.slice(0,90))+'</h3>'+(rest?'<p class="cap">'+esc(rest)+'</p>':'')+'</div></a></article>';
+    }).join('');
+  }).catch(empty);
+})();
 </script>
 </body>
 </html>
