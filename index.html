@@ -58,9 +58,13 @@ nav a[aria-current=page]{background:#fff;color:var(--deep)}
 .person{text-align:center}
 .person .av img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
 .person .av{width:96px;height:96px;border-radius:50%;margin:20px auto 0;background:var(--sand);display:grid;place-items:center;font-size:30px;font-weight:900;color:var(--blue)}
-.roster{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.roster div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.roster b{font-size:28px;font-weight:900;color:var(--pink);display:block;line-height:1}
+.roster{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.roster .ath{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.roster .pic{aspect-ratio:4/5;background:var(--sand);display:grid;place-items:center}
+.roster .pic img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
+.roster .pic span{font-size:64px;font-weight:900;color:var(--blue);opacity:.35}
+.roster .nm{display:flex;align-items:baseline;gap:10px;padding:12px 14px}
+.roster b{font-size:26px;font-weight:900;color:var(--pink);line-height:1}
 .prod{display:flex;flex-direction:column}
 .prod .pic{background:light-dark(#eef1f5,#0e1b2b);aspect-ratio:1;display:grid;place-items:center;padding:12px}
 .prod .pic img{max-height:100%;object-fit:contain;border-radius:8px}
@@ -474,7 +478,8 @@ const drawGal=y=>{
 chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b)drawGal(b.textContent)});
 drawGal("Todas");
 const plantel=[[2,"Pedro Sousa"],[11,"Manuel Areia"],[13,"Luis Neves"],[18,"Tiago Sousa"],[26,"Gustavo Rato"],[37,"João Sousa"],[45,"Raul Soares"],[46,"Diogo Monteiro"],[47,"João Almeida"],[69,"Gonçalo Soares"],[79,"Manuel Santos"],[94,"Rafael Batista"]];
-document.getElementById('roster').innerHTML=plantel.map(([n,a])=>`<div><b>${n}</b>${a}</div>`).join('');
+const fotos={13:'at-13.jpg',26:'at-26.jpg'};
+document.getElementById('roster').innerHTML=plantel.map(([n,a])=>`<div class="ath"><div class="pic">${fotos[n]?`<img src="img/${fotos[n]}" alt="${a}, número ${n}" loading="lazy">`:`<span>${n}</span>`}</div><div class="nm"><b>${n}</b><span>${a}</span></div></div>`).join('');
 
 const sps=[
  {t:1,n:"Godmota",img:"godmota.png",inv:1,url:"https://www.instagram.com/godmota/",s:"Patrocinador 2026",d:"Descrição provisória. Conta aqui em duas ou três frases o que faz a Godmota, onde está e porque apoia o Factos."},
