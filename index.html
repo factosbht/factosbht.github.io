@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Factos Beach Handball Team</title>
+<meta name="claude:search" content="Website de uma equipa de andebol de praia, com a história do clube, uma galeria de fotografias de jogos na areia e um formulário de inscrição de sócios. Separadores no topo, faixas azuis de mar e areia clara, fotografias grandes de atletas em salto.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf7ef,#0c1622);--ink:light-dark(#0d1b2a,#eef3f8);--sea:#0b4fa8;--deep:#082b5c;--blue:light-dark(#0b4fa8,#7fb2ff);--pink:#ff3d8b;--pinkink:#fff;--sand:light-dark(#f1e6d0,#14243a);--line:light-dark(#d9ccb3,#26405f);--card:light-dark(#fff,#112033)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff}
+header .wrap{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.02em;text-decoration:none;margin-right:auto}
+.brand img{width:44px;height:44px;object-fit:contain}
+nav{display:flex;gap:2px;overflow-x:auto;max-width:100%;scrollbar-width:none}
+nav a{flex:none;padding:10px 13px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;min-height:44px;display:flex;align-items:center;white-space:nowrap}
+nav a.hi{background:var(--pink);color:#fff}
+nav a[aria-current=page]{background:#fff;color:var(--deep)}
+.ph{display:inline-block;font-size:12.5px;font-weight:700;background:#fff3c4;color:#5b4500;border-radius:6px;padding:1px 8px;vertical-align:middle}
+.page-h{background:var(--sea);color:#fff;padding-block:40px 32px}
+.page-h h1{font-size:clamp(32px,4.6vw,50px);line-height:1.05;margin:0 0 10px;font-weight:900}
+.page-h p{margin:0;max-width:62ch;font-size:17px;opacity:.92}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.card .in{padding:18px 20px 22px}
+.card h3{margin:4px 0 8px;font-size:19px;line-height:1.25}
+.card p{margin:0;font-size:15.5px}
+.meta{font-size:13.5px;font-weight:700;color:var(--pink)}
+.card>img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.games{display:grid;gap:10px;margin-top:16px}
+.game{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.game .d{font-weight:800;line-height:1.2}.game .d small{display:block;font-weight:400;font-size:13.5px;opacity:.75}
+.game .r{font-weight:900;font-size:20px}
+.game .r.w{color:var(--blue)}
+.pgal{columns:3 280px;column-gap:14px}
+.pgal figure{margin:0 0 14px;break-inside:avoid}
+.pgal img{width:100%;border-radius:12px}
+.pgal figcaption{font-size:13.5px;opacity:.8;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.chips button{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.person{text-align:center}
+.person .av{width:96px;height:96px;border-radius:50%;margin:20px auto 0;background:var(--sand);display:grid;place-items:center;font-size:30px;font-weight:900;color:var(--blue)}
+.roster{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.roster div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.roster b{font-size:28px;font-weight:900;color:var(--pink);display:block;line-height:1}
+.prod{display:flex;flex-direction:column}
+.prod .pic{background:light-dark(#eef1f5,#0e1b2b);aspect-ratio:1;display:grid;place-items:center;padding:12px}
+.prod .pic img{max-height:100%;object-fit:contain;border-radius:8px}
+.prod .in{display:flex;flex-direction:column;gap:6px;flex:1}
+.price{font-size:22px;font-weight:900;margin-top:auto}
+.spons{background:var(--deep);color:#fff}
+.logos{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.logos div{background:#ffffff10;border:1px solid #ffffff26;border-radius:14px;height:130px;display:grid;place-items:center;padding:22px}
+.logos button{all:unset;box-sizing:border-box;cursor:pointer;background:#ffffff10;border:1px solid #ffffff26;border-radius:14px;height:130px;display:grid;place-items:center;padding:22px;transition:background .2s,transform .2s}
+.logos button:hover{background:#ffffff22;transform:translateY(-2px)}
+.logos button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.pyr{display:grid;gap:16px}
+.tier{display:grid;gap:10px;justify-items:center}
+.tier .row{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;width:100%}
+.pyr button{all:unset;box-sizing:border-box;cursor:pointer;background:#ffffff10;border:1px solid #ffffff26;border-radius:16px;display:grid;place-items:center;transition:background .2s,transform .2s;flex:0 1 auto}
+.pyr button:hover{background:#ffffff22;transform:translateY(-2px)}
+.pyr button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.pyr img{object-fit:contain;max-width:100%}
+.t1 button{width:min(100%,620px);height:210px;padding:34px}.t1 img{max-height:140px}
+.t2 button{width:min(100%,400px);height:165px;padding:28px}.t2 img{max-height:100px}
+.t3 button{width:min(100%,300px);height:130px;padding:22px}.t3 img{max-height:72px}
+.wm{display:grid;justify-items:center;color:#fff;text-align:center;font-family:Archivo,sans-serif}
+.wm b{font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:clamp(20px,3vw,30px)}
+.wm small{font-weight:300;letter-spacing:.12em;font-size:.95em;text-transform:uppercase;font-size:clamp(11px,1.4vw,14px)}
+.sp-logo .wm b{font-size:32px}.sp-logo .wm small{font-size:15px}
+.ord{max-width:560px;max-height:92vh;overflow:auto}
+.ord form{all:unset;display:grid;gap:12px;margin-top:10px}
+.ord .r2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.ord hr{border:0;border-top:1px solid var(--line);margin:4px 0}
+.ord label{display:grid;gap:4px;font-weight:600;font-size:14.5px}
+.ord h3{margin-bottom:4px}
+@media(max-width:480px){.ord .r2{grid-template-columns:minmax(0,1fr)}}
+.prod .pic{background:#2a2a2a;aspect-ratio:4/3;padding:0}.prod .pic img{width:100%;height:100%;object-fit:cover;border-radius:0}
+.sp-ov{position:fixed;inset:0;z-index:20;background:#0009;display:grid;place-items:center;padding:16px}
+.sp-ov[hidden]{display:none}
+.sp-box{background:var(--card);color:var(--ink);border-radius:18px;max-width:520px;width:100%;overflow:hidden;box-shadow:0 30px 80px #0006}
+.sp-logo{background:var(--deep);display:grid;place-items:center;height:150px;padding:28px}
+.sp-logo img{max-height:94px;object-fit:contain}
+.wm[hidden],.sp-logo img[hidden]{display:none}
+.sp-in{padding:22px 24px 24px}
+.sp-in h3{margin:0 0 4px;font-size:24px}
+.sp-in p{margin:8px 0 16px}
+.sp-x{float:right;width:44px;height:44px;border-radius:50%;border:0;background:var(--sand);color:var(--ink);font-size:22px;cursor:pointer;margin:-6px -8px 0 8px}
+.sp-acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.sp-acts span{font-size:13.5px;opacity:.75}
+.logos div.lt{background:#fff}
+.logos img{max-height:86px;object-fit:contain}
+.spons h2{color:#fff}
+.contact dl{display:grid;grid-template-columns:8em minmax(0,1fr);gap:10px 16px;margin:0}
+.contact dt{font-weight:800}.contact dd{margin:0}
+.map{border-radius:16px;overflow:hidden;background:var(--sand);aspect-ratio:4/3;position:relative;display:grid;place-items:center;border:1px solid var(--line)}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map .pin{position:relative;background:var(--card);border-radius:12px;padding:12px 16px;box-shadow:0 10px 30px #0003;text-align:center}
+nav a:focus-visible,button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.view[hidden]{display:none}
+.hero{position:relative;background:var(--sea);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px;align-items:center;padding-block:48px}
+.hero h1{font-size:clamp(34px,5vw,54px);line-height:1.05;margin:0 0 16px;font-weight:900}
+.hero p{font-size:17px;max-width:34em;margin:0 0 24px;opacity:.92}
+.hero figure{margin:0;border-radius:18px;overflow:hidden;aspect-ratio:3/2;box-shadow:0 20px 50px #0005}
+.hero figure img{width:100%;height:100%;object-fit:cover}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--pink);color:#fff;font-weight:800;text-decoration:none;border:0;font:inherit;font-weight:800;cursor:pointer}
+.btn.key{background:var(--pink);color:#fff}
+.btn.ghost{background:transparent;border:2px solid #fff;margin-left:8px}
+.stats{background:var(--deep);color:#fff}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding-block:28px}
+.stats b{display:block;font-size:clamp(30px,4vw,44px);line-height:1;font-weight:900}
+.stats b.acc{color:var(--pink)}
+.stats span{font-size:14px;opacity:.85}
+section.band{padding-block:56px}
+section.sand{background:var(--sand)}
+h2{font-size:clamp(28px,3.6vw,40px);line-height:1.08;margin:0 0 12px;font-weight:900}
+.lead{font-size:17px;max-width:62ch}
+.comps{background:var(--sand)}
+.comp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:24px}
+.comp-grid figure{margin:0}
+.cl{border-radius:16px;height:200px;display:grid;place-items:center;padding:28px}
+.cl.lt{background:#fff;border:1px solid var(--line)}.cl.dk{background:var(--deep)}
+.cl img{max-height:140px;object-fit:contain}
+.comp-grid figcaption{margin-top:10px;font-size:15.5px}.comp-grid figcaption b{display:block;font-size:18px}
+@media(max-width:600px){.comp-grid{grid-template-columns:minmax(0,1fr)}}
+.timeline{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
+.step{background:var(--card);border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.step img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.step div{padding:18px 20px 22px}
+.step .yr{font-size:40px;font-weight:900;line-height:1;color:var(--blue)}
+:root[data-theme=dark] .step .yr{color:var(--ink)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .step .yr{color:var(--ink)}}
+.step h3{margin:6px 0 8px;font-size:19px}
+.step p{margin:0;font-size:15.5px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.gallery{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;margin-top:20px}
+.gallery figure{flex:0 0 min(80%,520px);margin:0;scroll-snap-align:start}
+.gallery img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:14px}
+.gallery figcaption{font-size:14px;margin-top:6px;opacity:.8}
+.gnav{display:flex;gap:8px;margin-top:8px}
+.gnav button{width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+.note{font-size:13.5px;background:light-dark(#fff3c4,#3a3112);color:light-dark(#5b4500,#ffe7a0);border-radius:10px;padding:10px 14px;margin:16px 0;max-width:70ch}
+.cta{background:var(--pink);color:#fff}
+.cta .btn{background:#fff;color:var(--pink)}
+.cta .wrap{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;padding-block:36px}
+.cta h2{margin:0}
+
+/* sócios */
+.join{background:var(--sea);color:#fff}
+.join .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;padding-block:48px;align-items:start}
+.join h1{font-size:clamp(32px,4.6vw,50px);line-height:1.05;margin:0 0 14px;font-weight:900}
+.perks{list-style:none;padding:0;margin:20px 0;display:grid;gap:10px}
+.perks li{padding-left:28px;position:relative}
+.perks li::before{content:"";position:absolute;left:0;top:.45em;width:14px;height:14px;border-radius:50%;background:var(--pink)}
+.join figure{margin:20px 0 0;border-radius:16px;overflow:hidden}
+.join figure img{aspect-ratio:4/5;object-fit:cover;width:100%;max-height:420px}
+.fcard{background:var(--card);color:var(--ink);border-radius:18px;padding:28px;box-shadow:0 20px 50px #0004;display:grid;gap:14px}
+.quota{font-size:56px;font-weight:900;line-height:1;margin:0}.quota small{font-size:17px;font-weight:600;margin-left:8px;opacity:.7}
+.steps{margin:6px 0;padding:0;list-style:none;counter-reset:s;display:grid;gap:14px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:12px;font-size:15.5px}
+.steps li::before{content:counter(s);grid-row:span 2;width:40px;height:40px;border-radius:50%;background:var(--sea);color:#fff;display:grid;place-items:center;font-weight:800}
+.steps b{display:block}
+.btn.big{justify-content:center;min-height:56px;font-size:18px}
+.small{font-size:13.5px;opacity:.7;margin:0;text-align:center}
+form{background:var(--card);color:var(--ink);border-radius:18px;padding:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 16px;box-shadow:0 20px 50px #0004}
+form h2{grid-column:1/-1;font-size:24px;margin:0}
+fieldset{grid-column:1/-1;border:0;padding:0;margin:0}
+legend{font-weight:700;margin-bottom:8px}
+label{display:grid;gap:4px;font-weight:600;font-size:14.5px}
+.full{grid-column:1/-1}
+input,select,textarea{font:inherit;font-size:16px;padding:11px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:46px;width:100%}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--pink);outline-offset:1px}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0}
+.opt span{display:block;border:2px solid var(--line);border-radius:12px;padding:12px;font-weight:600;cursor:pointer;height:100%}
+.opt small{display:block;font-weight:400;font-size:13px;opacity:.8}
+.opt input:checked+span{border-color:var(--pink);background:light-dark(#fff0f6,#2a1424)}
+.opt input:focus-visible+span{outline:3px solid var(--pink)}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.check input{width:22px;height:22px;min-height:0;flex:none;margin-top:2px}
+.err{color:#d0004f;font-size:13.5px;grid-column:1/-1;min-height:1em}
+.done{grid-column:1/-1;text-align:center;padding:20px 0}
+.done h2{font-size:28px}
+footer{background:var(--deep);color:#fff;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;padding-block:28px}
+footer img{width:64px}
+@media(max-width:860px){.hero .wrap,.two,.join .wrap{grid-template-columns:minmax(0,1fr)}.timeline,.grid3{grid-template-columns:minmax(0,1fr)}.game{grid-template-columns:minmax(0,1fr) auto}.game .d{grid-column:1/-1}.stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){form{grid-template-columns:minmax(0,1fr);padding:18px}.opts{grid-template-columns:minmax(0,1fr)}.brand span{display:none}nav a{padding:10px 12px}.btn.ghost{margin:10px 0 0}}
+@media(prefers-reduced-motion:no-preference){.gallery{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="#historia"><img src="img/logo.png" alt="Símbolo do Factos BHT"><span>FACTOS BHT</span></a>
+  <nav aria-label="Secções">
+    <a href="#historia" data-v="historia">História</a>
+    <a href="#noticias" data-v="noticias">Notícias e jogos</a>
+    <a href="#galeria" data-v="galeria">Galeria</a>
+    <a href="#equipa" data-v="equipa">Equipa</a>
+    <a href="#loja" data-v="loja">Loja</a>
+    <a href="#patrocinadores" data-v="patrocinadores">Patrocinadores</a>
+    <a href="#contactos" data-v="contactos">Contactos</a>
+    <a href="#socios" data-v="socios" class="hi">Ser sócio</a>
+  </nav>
+</div></header>
+
+<main>
+<div class="view" id="v-historia">
+  <section class="hero"><div class="wrap">
+    <div>
+      <h1>Da areia do Porto à elite do andebol de praia</h1>
+      <p>A Factos Beach Handball Team nasceu em 2024 para juntar atletas das melhores escolas de formação do país numa equipa sénior capaz de competir nos grandes palcos da modalidade. Hoje somos a Associação Desportiva Factos BHT, com sede em Esposende.</p>
+      <a class="btn key" href="#socios">Quero ser sócio</a><a class="btn ghost" href="#percurso">O nosso percurso</a>
+    </div>
+    <figure><img src="img/equipa-2025.jpg" alt="Plantel do Factos BHT reunido na areia depois de um jogo em 2025"></figure>
+  </div></section>
+
+  <section class="stats" aria-label="Números"><div class="wrap">
+    <div><b>2024</b><span>Ano de fundação</span></div>
+    <div><b class="acc">1.º</b><span>Campeões da Fase Final Seniores 2024</span></div>
+    <div><b>5.º</b><span>Lugar no Portugal Beach Handball Tour 2025</span></div>
+    <div><b>140 mil</b><span>Visualizações nas redes, junho a agosto de 2025</span></div>
+  </div></section>
+
+  <section class="band" id="percurso"><div class="wrap">
+    <h2>O nosso percurso</h2>
+    <p class="lead">Uma subida rápida: em três épocas passámos da fase de apuramento para a principal competição do país e ganhámos casa própria.</p>
+    <div class="timeline">
+      <article class="step"><img src="img/fase-final-2024.jpg" alt="Atleta do Factos com a camisola branca número 13 a preparar o remate, Fase Final 2024" loading="lazy"><div>
+        <span class="yr">2024</span><h3>A estreia e o primeiro título</h3>
+        <p>O projeto nasce filiado no histórico Clube Desportivo de Portugal, com quase 100 anos de história e tradição no andebol. Logo no primeiro ano somos Campeões da Fase Final Seniores e garantimos lugar no Portugal Beach Handball Tour.</p></div></article>
+      <article class="step"><img src="img/matosinhos-voo.jpg" alt="Atleta do Factos em voo com a bola na etapa de Matosinhos 2025" loading="lazy"><div>
+        <span class="yr">2025</span><h3>Estreia na elite</h3>
+        <p>Na primeira época no Portugal Beach Handball Tour terminamos em 5.º lugar, com jogos transmitidos na AndebolTV e etapas de norte a sul, de Matosinhos à Foz do Arelho.</p></div></article>
+      <article class="step"><img src="img/espinho-2026b.jpg" alt="Atleta do Factos com camisola nova a rematar em Espinho 2026" loading="lazy"><div>
+        <span class="yr">2026</span><h3>Associação própria e bronze mundial</h3>
+        <p>A 16 de janeiro de 2026 é constituída a Associação Desportiva Factos Beach Handball Team. No verão a equipa joga o seu segundo Portugal Beach Handball Tour, e em setembro dois atletas ganham o bronze no Mundial Universitário de Andebol de Praia.</p></div></article>
+    </div>
+  </div></section>
+
+  <section class="band comps"><div class="wrap">
+    <h2>Onde competimos</h2>
+    <p class="lead">Jogamos o campeonato nacional de andebol de praia e queremos chegar às provas europeias.</p>
+    <div class="comp-grid">
+      <figure><div class="cl lt"><img src="img/comp-pbht.png" alt="Logótipo do Portugal Beach Handball Tour" loading="lazy"></div><figcaption><b>Portugal Beach Handball Tour</b>A competição nacional, onde jogamos desde 2025.</figcaption></figure>
+      <figure><div class="cl dk"><img src="img/comp-int.png" alt="Logótipo das competições internacionais de andebol de praia" loading="lazy"></div><figcaption><b>Competições internacionais</b>As provas europeias de andebol de praia.</figcaption></figure>
+    </div>
+  </div></section>
+
+  <section class="band"><div class="wrap">
+    <h2>Na areia</h2>
+    <div class="gallery" id="gal" tabindex="0" aria-label="Galeria de fotografias"></div>
+    <div class="gnav"><button type="button" id="prev" aria-label="Foto anterior">‹</button><button type="button" id="next" aria-label="Foto seguinte">›</button></div>
+  </div></section>
+
+  <section class="cta"><div class="wrap">
+    <h2>Faz parte da história. Torna-te sócio.</h2>
+    <a class="btn key" href="#socios">Inscrever-me</a>
+  </div></section>
+</div>
+
+<div class="view" id="v-noticias" hidden>
+  <section class="page-h"><div class="wrap"><h1>Notícias e jogos</h1><p>O que se passa no Factos, o calendário das próximas etapas e os resultados mais recentes.</p></div></section>
+  <section class="band"><div class="wrap">
+    <h2>Últimas notícias</h2>
+    <div class="grid3">
+      <article class="card"><img src="img/bronze-mundial.jpg" alt="Dois atletas do Factos com o equipamento da Seleção Nacional Universitária na Figueira da Foz" loading="lazy" style="object-position:center top"><div class="in"><span class="meta">22 de setembro de 2026</span><h3>Medalha de bronze no Mundial 🥉</h3><p>Os nossos atletas <a href="https://www.instagram.com/manuel_10_santos/" target="_blank" rel="noopener">@manuel_10_santos</a> e <a href="https://www.instagram.com/_rafaelbatista94/" target="_blank" rel="noopener">@_rafaelbatista94</a> conquistaram, no dia 22, a medalha de bronze no Campeonato do Mundo Universitário de Andebol de Praia, na Figueira da Foz, ao serviço da Seleção Nacional Universitária.</p><p>Com 2 atletas entre os 10 da convocatória final, o Factos foi a equipa mais representada na Seleção. <a href="https://www.instagram.com/diogo.monteiro46/" target="_blank" rel="noopener">@diogo.monteiro46</a>, <a href="https://www.instagram.com/_joka47_/" target="_blank" rel="noopener">@_joka47_</a> e <a href="https://www.instagram.com/raul.soares_/" target="_blank" rel="noopener">@raul.soares_</a> também estiveram nos estágios de preparação, em agosto e setembro.</p><p><a href="https://www.instagram.com/factos_bht/p/Ddt-SrxjTAz/" target="_blank" rel="noopener">Ver o post no Instagram</a></p></div></article>
+      <article class="card"><img src="img/espinho-2026b.jpg" alt="Atleta do Factos a rematar em Espinho" loading="lazy"><div class="in"><span class="meta">10 de agosto de 2026</span><h3>Balanço do PBHT 2026</h3><p>Ficámos a duas vitórias do Grupo A e fechámos a época em 4.º lugar do Grupo B, na última etapa em Espinho. O resultado não mostra tudo o que fizemos em campo. Para o ano voltamos, com a mesma ambição. O melhor está por vir.</p></div></article>
+      <article class="card"><img src="img/equipa-2025.jpg" alt="Plantel do Factos" loading="lazy"><div class="in"><span class="meta">16 de janeiro de 2026</span><h3>Nasce a Associação Desportiva Factos BHT</h3><p>Os sócios fundadores aprovam os estatutos e o Factos passa a ter estrutura própria, com sede em Esposende.</p></div></article>
+    </div>
+    <p class="note">Notícias tiradas do Instagram @factos_bht e dos documentos do clube. As fotos de cada notícia são provisórias.</p>
+  </div></section>
+  <section class="band sand"><div class="wrap two">
+    <div>
+      <h2>Calendário 2027 <span class="ph">Exemplo</span></h2>
+      <div class="games">
+        <div class="game"><div class="d">jun.<small>a definir</small></div><div>1.ª etapa do Portugal Beach Handball Tour</div><div>—</div></div>
+        <div class="game"><div class="d">jul.<small>a definir</small></div><div>V Torneio de Andebol de Praia de Esposende</div><div>—</div></div>
+        <div class="game"><div class="d">jul.<small>a definir</small></div><div>Treino aberto na praia, com o Município de Esposende</div><div>—</div></div>
+        <div class="game"><div class="d">ago.<small>a definir</small></div><div>Fase final do Portugal Beach Handball Tour</div><div>—</div></div>
+      </div>
+    </div>
+    <div>
+      <h2>Resultados PBHT 2026</h2>
+      <div class="games">
+        <div class="game"><div class="d">18 jul.<small>Matosinhos</small></div><div>Factos BHT x ADG</div><div class="r w">2–0</div></div>
+        <div class="game"><div class="d">19 jul.<small>Matosinhos</small></div><div>Factos BHT x Os Nazarenos</div><div class="r w">2–1</div></div>
+        <div class="game"><div class="d">19 jul.<small>Matosinhos</small></div><div>Nazaré BHT x Factos BHT</div><div class="r">2–0</div></div>
+        <div class="game"><div class="d">19 jul.<small>Matosinhos</small></div><div>EFE Tigres x Factos BHT</div><div class="r">2–1</div></div>
+        <div class="game"><div class="d">19 jul.<small>Matosinhos</small></div><div>Vegetas x Factos BHT</div><div class="r">2–1</div></div>
+        <div class="game"><div class="d">ago.<small>Espinho</small></div><div>OSN x Factos BHT</div><div class="r">2–1</div></div>
+        <div class="game"><div class="d">ago.<small>Espinho</small></div><div>Vegetas BHC x Factos BHT</div><div class="r">2–1</div></div>
+        <div class="game"><div class="d">ago.<small>Espinho</small></div><div>Factos BHT x FT Matosinhos</div><div class="r w">2–0</div></div>
+      </div>
+      <p class="note">Resultados em sets, das publicações do Instagram. Na etapa de Espinho (1 e 2 de agosto) o Factos terminou em 4.º lugar do Grupo B. Faltam os jogos da 1.ª etapa.</p>
+    </div>
+  </div></section>
+</div>
+
+<div class="view" id="v-galeria" hidden>
+  <section class="page-h"><div class="wrap"><h1>Galeria</h1><p>As melhores imagens do Factos, época a época.</p></div></section>
+  <section class="band"><div class="wrap">
+    <div class="chips" id="chips"></div>
+    <div class="pgal" id="pgal"></div>
+    <p class="note">Em 2026 estão as três etapas do Portugal Beach Handball Tour: Foz do Arelho, Matosinhos e Espinho.</p>
+  </div></section>
+</div>
+
+<div class="view" id="v-equipa" hidden>
+  <section class="page-h"><div class="wrap"><h1>Equipa e direção</h1><p>Quem joga, quem treina e quem faz o Factos acontecer fora da areia.</p></div></section>
+  <section class="band"><div class="wrap">
+    <h2>Direção <span class="ph">A preencher</span></h2>
+    <p class="lead">Pelos estatutos, a direção tem três associados, eleitos em Assembleia Geral para mandatos de quatro anos.</p>
+    <div class="grid3">
+      <div class="card person"><div class="av">?</div><div class="in"><span class="meta">Presidente</span><h3>Nome a confirmar</h3><p>Contacto a confirmar</p></div></div>
+      <div class="card person"><div class="av">?</div><div class="in"><span class="meta">Vice-presidente</span><h3>Nome a confirmar</h3><p>Contacto a confirmar</p></div></div>
+      <div class="card person"><div class="av">?</div><div class="in"><span class="meta">Tesoureiro</span><h3>Nome a confirmar</h3><p>Contacto a confirmar</p></div></div>
+    </div>
+  </div></section>
+  <section class="band sand"><div class="wrap">
+    <h2>Equipa técnica <span class="ph">A preencher</span></h2>
+    <div class="grid3">
+      <div class="card person"><div class="av">?</div><div class="in"><span class="meta">Treinador</span><h3>Nome a confirmar</h3></div></div>
+      <div class="card person"><div class="av">?</div><div class="in"><span class="meta">Fisioterapeuta</span><h3>Nome a confirmar</h3></div></div>
+      <div class="card person"><div class="av">?</div><div class="in"><span class="meta">Dirigente</span><h3>Nome a confirmar</h3></div></div>
+    </div>
+  </div></section>
+  <section class="band"><div class="wrap">
+    <h2>Plantel sénior masculino <span class="ph">A preencher</span></h2>
+    <p class="lead">14 atletas. Envia nomes, números, posições e uma foto de cada um.</p>
+    <div class="roster" id="roster"></div>
+  </div></section>
+</div>
+
+<div class="view" id="v-loja" hidden>
+  <section class="page-h"><div class="wrap"><h1>Loja</h1><p>Veste as cores do Factos e ajuda a equipa a chegar mais longe.</p></div></section>
+  <section class="band"><div class="wrap">
+    <div class="grid3" id="shop"></div>
+    <p class="note">Cada equipamento inclui camisola e calções, com nome e número à escolha. Preço sob consulta: depois de enviares a encomenda, o clube entra em contacto contigo para confirmar e combinar o pagamento.</p>
+  </div></section>
+  <section class="cta"><div class="wrap"><h2>Mais do que uma camisola: torna-te sócio.</h2><a class="btn key" href="#socios">Ser sócio</a></div></section>
+</div>
+
+<div class="view" id="v-patrocinadores" hidden>
+  <section class="page-h"><div class="wrap"><h1>Patrocinadores</h1><p>As marcas que vão connosco de etapa em etapa. Obrigado!</p></div></section>
+  <section class="band spons"><div class="wrap">
+    <h2>Patrocinadores</h2>
+    <p class="lead" style="margin-bottom:28px">Os patrocinadores que tornaram possível a época de 2026.</p>
+    <div class="pyr" id="spons"></div>
+    <p class="note">Clica num logótipo para ler sobre a empresa. As descrições são provisórias. O logótipo da Bravifaster foi refeito em texto a partir do post do Canva.</p>
+  </div></section>
+  <section class="band"><div class="wrap">
+    <div>
+      <h2>A tua marca na areia</h2>
+      <p class="lead">Logótipo nas camisolas, sweats e polos, presença nas redes sociais (cerca de 140 mil visualizações no verão de 2025) e jogos transmitidos na AndebolTV e na EHFTV.</p>
+      <a class="btn" href="#contactos">Falar connosco</a>
+    </div>
+  </div></section>
+</div>
+
+<div class="view" id="v-contactos" hidden>
+  <section class="page-h"><div class="wrap"><h1>Contactos</h1><p>Fala connosco para inscrições, patrocínios, encomendas ou só para saber mais sobre o clube.</p></div></section>
+  <section class="band"><div class="wrap two contact">
+    <dl>
+      <dt>Sede</dt><dd>Rua D. Diogo de Sousa, Aldeamento Suave Mar, entrada J, 1.º esquerdo<br>4740-257 Marinhas, Esposende</dd>
+      <dt>Email</dt><dd><a href="mailto:factosbht@gmail.com">factosbht@gmail.com</a></dd>
+      <dt>Telefone</dt><dd><a href="tel:+351910947782">910 947 782</a></dd>
+      <dt>Instagram</dt><dd><a href="https://www.instagram.com/factos_bht/">@factos_bht</a></dd>
+      <dt>TikTok</dt><dd><a href="https://www.tiktok.com/@factos_bht">@factos_bht</a></dd>
+    </dl>
+    <div class="map">
+      <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#0b4fa8"/><path d="M150 0 C130 60 165 120 140 180 C120 230 150 270 135 300 L400 300 L400 0Z" fill="#f1e6d0"/><path d="M175 0 C160 70 190 130 168 190 C150 240 178 275 165 300" stroke="#d9ccb3" stroke-width="18" fill="none"/></svg>
+      <div class="pin"><b>Marinhas, Esposende</b><br><a href="https://www.google.com/maps/search/?api=1&query=Rua+D.+Diogo+de+Sousa%2C+4740-257+Marinhas%2C+Esposende">Abrir no Google Maps</a></div>
+    </div>
+  </div></section>
+</div>
+
+<div class="view" id="v-socios" hidden>
+  <section class="join"><div class="wrap">
+    <div>
+      <h1>Torna-te sócio do Factos</h1>
+      <p>Ser sócio é apoiar uma equipa jovem que leva Esposende e o andebol de praia aos maiores palcos do país. A quota anual é de 12,50 €.</p>
+      <ul class="perks">
+        <li>Voto na Assembleia Geral da associação</li>
+        <li>Acompanhar a equipa de perto nas etapas do circuito</li>
+        <li>Fazer parte do crescimento do andebol de praia em Esposende</li>
+      </ul>
+      <figure><img src="img/espinho-2026.jpg" alt="Atleta do Factos com a bola junto à cara, a preto e branco" loading="lazy"></figure>
+    </div>
+    <div class="fcard">
+      <span class="meta">Quota anual</span>
+      <p class="quota">12,50 €<small>por ano</small></p>
+      <ol class="steps">
+        <li><b>Preenche a ficha de sócio</b>Demora poucos minutos e abre no Google Forms.</li>
+        <li><b>Paga a quota</b>Por transferência bancária ou MB WAY. Os dados de pagamento estão no formulário.</li>
+        <li><b>Bem-vindo à família Factos BHT</b>Com a ficha preenchida e a quota paga, já és sócio.</li>
+      </ol>
+      <a class="btn key big" href="https://docs.google.com/forms/d/e/1FAIpQLSc0Nix65A2ZZadlkG1Mj2Xky2Sh8_43ItRejOX_NtEllLWeKw/viewform">Preencher a ficha de sócio</a>
+      <p class="small">Abre num separador novo, no Google Forms.</p>
+    </div>
+  </div></section>
+</div>
+</main>
+
+<footer><div class="wrap">
+  <img src="img/logo.png" alt="">
+  <div><b>Associação Desportiva Factos Beach Handball Team</b><br>Marinhas, Esposende<br>factosbht@gmail.com · 910 947 782</div>
+  <div>Instagram e TikTok: <b>@factos_bht</b><br><a href="https://www.instagram.com/factos_bht/">instagram.com/factos_bht</a></div>
+</div></footer>
+
+<div class="sp-ov" id="spov" hidden><div class="sp-box" role="dialog" aria-modal="true" aria-labelledby="sp-t">
+  <div class="sp-logo"><img id="sp-img" alt=""></div>
+  <div class="sp-in"><button class="sp-x" id="sp-x" type="button" aria-label="Fechar">×</button>
+    <span class="meta" id="sp-s"></span><h3 id="sp-t"></h3><p id="sp-d"></p>
+    <div class="sp-acts" id="sp-a"></div></div>
+</div></div>
+<div class="sp-ov" id="ordov" hidden><div class="sp-box ord" role="dialog" aria-modal="true" aria-labelledby="ord-t">
+  <div class="sp-in"><button class="sp-x" id="ord-x" type="button" aria-label="Fechar">×</button>
+  <span class="meta">Encomenda</span><h3 id="ord-t"></h3>
+  <form id="ordf" novalidate>
+    <input type="hidden" name="Equipamento" id="ord-eq">
+    <div class="r2"><label>Tamanho da camisola<select name="Tamanho camisola" required><option value="">Escolhe</option><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option></select></label>
+    <label>Tamanho dos calções<select name="Tamanho calções" required><option value="">Escolhe</option><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option></select></label></div>
+    <div class="r2"><label>Nome nas costas<input name="Nome nas costas" maxlength="14" placeholder="Opcional"></label>
+    <label>Número<input name="Número" inputmode="numeric" maxlength="2" pattern="[0-9]{1,2}" placeholder="Opcional"></label></div>
+    <label>Quantidade<input name="Quantidade" type="number" min="1" max="20" value="1" required></label>
+    <hr>
+    <label>O teu nome<input name="Nome" autocomplete="name" required></label>
+    <div class="r2"><label>Email<input name="email" type="email" autocomplete="email" required></label>
+    <label>Telemóvel<input name="Telemóvel" type="tel" autocomplete="tel" required></label></div>
+    <label>Observações<textarea name="Observações" rows="2" placeholder="Opcional"></textarea></label>
+    <p class="err" id="ord-err" role="alert"></p>
+    <button class="btn key big" type="submit" id="ord-go">Enviar encomenda</button>
+  </form>
+  <div id="ord-done" hidden></div>
+  </div>
+</div></div>
+<script>
+{
+const pics=[
+ ["matosinhos-1","Matosinhos, 2025"],["foz-2","Foz do Arelho, 2025"],["matosinhos-2","Matosinhos, 2025"],
+ ["foz-bancada","A bancada do Factos na Foz do Arelho, 2025"],["matosinhos-3","Matosinhos, 2025"],["foz-1","Foz do Arelho, 2025"],
+ ["fase-final-2024b","Fase Final, 2024"],["foz-3","Foz do Arelho, 2025"]];
+const gal=document.getElementById('gal');
+gal.innerHTML=pics.map(([f,c])=>`<figure><img src="img/${f}.jpg" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('');
+const step=d=>gal.scrollBy({left:d*gal.firstElementChild.offsetWidth+d*14});
+document.getElementById('prev').onclick=()=>step(-1);
+document.getElementById('next').onclick=()=>step(1);
+gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+
+const all=[
+ ["fase-final-2024","Fase Final, 2024","2024"],["fase-final-2024b","Fase Final, 2024","2024"],
+ ...[1,2,3,4,5,6,7,8,9,10,11,12].map(i=>["24-ff-"+String(i).padStart(2,"0"),"Fase Final, 2024","2024"]),
+ ["equipa-2025","O plantel, 2025","2025"],["matosinhos-voo","Matosinhos, 2025","2025"],["matosinhos-1","Matosinhos, 2025","2025"],["matosinhos-2","Matosinhos, 2025","2025"],["matosinhos-3","Matosinhos, 2025","2025"],
+ ...[1,2,3,4,5,6,7,8].map(i=>["25-foz-"+String(i).padStart(2,"0"),"Foz do Arelho, 2025","2025"]),
+ ...[1,2,3,4].map(i=>["25-mat-"+String(i).padStart(2,"0"),"Matosinhos, 2025","2025"]),
+ ["foz-1","Foz do Arelho, 2025","2025"],["foz-2","Foz do Arelho, 2025","2025"],["foz-bancada","A bancada na Foz do Arelho, 2025","2025"],["foz-3","Foz do Arelho, 2025","2025"],
+ ["espinho-2026","Espinho, PBHT 2026","2026"],["espinho-2026b","Espinho, PBHT 2026","2026"],
+ ...[1,2,3,4,5,6,7,8,9,10].map(i=>["26-foz-"+String(i).padStart(2,"0"),"Foz do Arelho, PBHT 2026","2026"]),
+ ...[1,2,3,4,5,6,7,8,9,10].map(i=>["26-mat-"+String(i).padStart(2,"0"),"Matosinhos, PBHT 2026","2026"]),
+ ...[1,2,3,4,5,6,7,8,9,10].map(i=>["26-esp-"+String(i).padStart(2,"0"),"Espinho, PBHT 2026","2026"])];
+const pg=document.getElementById('pgal'),chips=document.getElementById('chips');
+const yrs=["Todas","2024","2025","2026"];
+const drawGal=y=>{
+  chips.innerHTML=yrs.map(v=>`<button type="button" aria-pressed="${v===y}">${v}</button>`).join('');
+  pg.innerHTML=all.filter(p=>y==="Todas"||p[2]===y).map(([f,c])=>`<figure><img src="img/${f}.jpg" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('');
+};
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b)drawGal(b.textContent)});
+drawGal("Todas");
+document.getElementById('roster').innerHTML=Array.from({length:14},(_,i)=>`<div><b>#</b>Atleta ${i+1}<br><small>Posição a confirmar</small></div>`).join('');
+
+const sps=[
+ {t:1,n:"Godmota",img:"godmota.png",inv:1,url:"https://www.instagram.com/godmota/",s:"Patrocinador 2026",d:"Descrição provisória. Conta aqui em duas ou três frases o que faz a Godmota, onde está e porque apoia o Factos."},
+ {t:2,n:"Marçal",img:"marcal.png",inv:1,url:"https://www.instagram.com/marcal_homedecorproducts/",s:"Decoração para casa · Patrocinador 2026",d:"A Marçal apresenta-se como marca de produtos de decoração para casa (Home Decor Products). Texto provisório, a confirmar com a empresa."},
+ {t:2,n:"For Great Events",img:"fge.png",url:"https://www.instagram.com/forgreatevents/",s:"Eventos · Patrocinador 2026",d:"A For Great Events trabalha na área dos eventos. Texto provisório, a confirmar com a empresa."},
+ {t:3,n:"Bravifaster",txt:1,s:"Automóveis · Importação · Patrocinador 2026",sub:"Automóveis · Importação",d:"A Bravifaster dedica-se à importação de automóveis. Texto provisório, a confirmar com a empresa."},
+ {t:3,n:"Latitude Crucial",img:"latitude.png",url:"https://www.instagram.com/latitudecrucial/",s:"Patrocinador 2026",d:"Descrição provisória. Conta aqui em duas ou três frases o que faz a Latitude Crucial e como apoia a equipa."}];
+const spEl=document.getElementById('spons'),ov=document.getElementById('spov');
+const logoHtml=p=>p.txt?`<span class="wm"><b>${p.n}</b>${p.sub?`<small>${p.sub}</small>`:''}</span>`:`<img src="img/${p.img}" alt="${p.n}" loading="lazy"${p.inv?' style="filter:brightness(0) invert(1)"':''}>`;
+const tiers=[1,2,3];
+spEl.innerHTML=tiers.map(t=>`<div class="tier t${t}"><div class="row">${sps.map((p,i)=>p.t===t?`<button type="button" data-i="${i}" aria-label="Saber mais sobre ${p.n}">${logoHtml(p)}</button>`:'').join('')}</div></div>`).join('');
+let lastBtn=null;
+const openSp=(i,b)=>{const p=sps[i];lastBtn=b;
+  const im=document.getElementById('sp-img');im.hidden=!!p.txt;if(!p.txt){im.src='img/'+p.img;im.style.filter=p.inv?'brightness(0) invert(1)':''}
+  let wm=document.querySelector('.sp-logo .wm');if(!wm){wm=document.createElement('span');wm.className='wm';im.after(wm)}wm.innerHTML=p.txt?logoHtml(p).replace(/^<span class="wm">|<\/span>$/g,''):'';wm.hidden=!p.txt;
+  document.getElementById('sp-t').textContent=p.n;document.getElementById('sp-s').textContent=p.s;document.getElementById('sp-d').textContent=p.d;
+  document.getElementById('sp-a').innerHTML=p.url?`<a class="btn" href="${p.url}">Ver no Instagram</a>`:'<span>Link do site a acrescentar</span>';
+  ov.hidden=false;document.getElementById('sp-x').focus();};
+const closeSp=()=>{ov.hidden=true;lastBtn&&lastBtn.focus()};
+spEl.addEventListener('click',e=>{const b=e.target.closest('button');if(b)openSp(+b.dataset.i,b)});
+document.getElementById('sp-x').onclick=closeSp;
+ov.addEventListener('click',e=>{if(e.target===ov)closeSp()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden)closeSp()});
+const kits=[["eq-rosa","Equipamento rosa","Camisola rosa e branca com calções pretos."],["eq-preto","Equipamento preto","Camisola preta com padrão em cinzento e calções pretos."],["eq-azul","Equipamento azul","Camisola em degradé azul e calções pretos."]];
+const ORDER_EMAIL="factosbht@gmail.com";
+document.getElementById('shop').innerHTML=kits.map(([f,n,d],i)=>`<article class="card prod"><div class="pic"><img src="img/${f}.jpg" alt="${n} do Factos BHT, frente e costas" loading="lazy"></div><div class="in"><h3>${n}</h3><p>${d} Inclui camisola e calções.</p><span class="price">Preço sob consulta</span><button class="btn" type="button" data-k="${i}">Encomendar</button></div></article>`).join('');
+const oov=document.getElementById('ordov'),of=document.getElementById('ordf'),oerr=document.getElementById('ord-err'),odone=document.getElementById('ord-done');let obtn=null;
+const closeOrd=()=>{oov.hidden=true;obtn&&obtn.focus()};
+document.getElementById('shop').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;obtn=b;const n=kits[+b.dataset.k][1];
+  document.getElementById('ord-t').textContent=n;document.getElementById('ord-eq').value=n;of.hidden=false;odone.hidden=true;oerr.textContent='';oov.hidden=false;of.querySelector('select').focus()});
+document.getElementById('ord-x').onclick=closeOrd;oov.addEventListener('click',e=>{if(e.target===oov)closeOrd()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!oov.hidden)closeOrd()});
+of.addEventListener('submit',async e=>{e.preventDefault();
+  if(!of.checkValidity()){const bad=of.querySelector(':invalid');oerr.textContent='Falta preencher: '+(bad.closest('label')?.firstChild.textContent.trim()||'');bad.focus();return}
+  oerr.textContent='';const go=document.getElementById('ord-go');go.disabled=true;go.textContent='A enviar…';
+  const data=Object.fromEntries(new FormData(of));data._subject='Nova encomenda: '+data.Equipamento;data._template='table';
+  const lines=Object.entries(data).filter(([k])=>!k.startsWith('_')).map(([k,v])=>k+': '+(v||'—')).join('\n');
+  let ok=false;try{const r=await fetch('https://formsubmit.co/ajax/'+ORDER_EMAIL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});ok=r.ok}catch(err){}
+  go.disabled=false;go.textContent='Enviar encomenda';of.hidden=true;odone.hidden=false;odone.replaceChildren();
+  const h4=document.createElement('h3'),p=document.createElement('p');
+  if(ok){h4.textContent='Encomenda enviada!';p.textContent='Obrigado, '+data.Nome.split(' ')[0]+'. O Factos vai entrar em contacto contigo por email ou telemóvel para confirmar a encomenda.';odone.append(h4,p)}
+  else{h4.textContent='Não foi possível enviar automaticamente';p.textContent='Envia este resumo para '+ORDER_EMAIL+' e o clube entra em contacto contigo:';
+    const pre=document.createElement('pre');pre.textContent=lines;pre.style.cssText='white-space:pre-wrap;background:var(--sand);padding:12px;border-radius:10px;font-size:14px';
+    const a=document.createElement('a');a.className='btn';a.href='mailto:'+ORDER_EMAIL+'?subject='+encodeURIComponent(data._subject)+'&body='+encodeURIComponent(lines);a.textContent='Abrir no email';
+    const c=document.createElement('button');c.className='btn';c.type='button';c.textContent='Copiar resumo';c.style.marginLeft='8px';c.onclick=()=>navigator.clipboard.writeText(lines).then(()=>c.textContent='Copiado!',()=>{});
+    odone.append(h4,p,pre,a,c)}
+  of.reset()});
+const views=[...document.querySelectorAll('.view')].map(v=>v.id.slice(2));
+const show=()=>{
+  const h=location.hash.slice(1);
+  const v=views.includes(h)?h:'historia';
+  for(const el of document.querySelectorAll('.view'))el.hidden=el.id!=='v-'+v;
+  for(const a of document.querySelectorAll('nav a')){if(a.dataset.v===v){a.setAttribute('aria-current','page');a.scrollIntoView({block:'nearest',inline:'nearest'})}else a.removeAttribute('aria-current')}
+  const t=h&&h!==v?document.getElementById(h):null;
+  t?t.scrollIntoView():window.scrollTo(0,0);
+};
+addEventListener('hashchange',show);show();
+
+
+}
+</script>
+</body>
+</html>
