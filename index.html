@@ -620,6 +620,29 @@ const IG_FEED="https://feeds.behold.so/0y5iI7DjaQVqAuLBEdqb";
   arm(document);
   new MutationObserver(ms=>{for(const m of ms)m.addedNodes.forEach(n=>{if(n.nodeType===1){if(n.matches&&n.matches(SEL)&&n.parentElement)arm(n.parentElement);else arm(n)}})}).observe(document.body,{childList:true,subtree:true});
 })();
+
+/* Cores em degradé entre secções, em vez de faixas */
+(function(){
+  const rgb=c=>{const m=c.match(/[\d.]+/g);return m?m.slice(0,3).map(Number):null};
+  const solid=el=>{const c=getComputedStyle(el).backgroundColor;const a=(c.match(/[\d.]+/g)||[])[3];return(c==='transparent'||a==='0')?null:rgb(c)};
+  const mix=(a,b)=>a.map((v,i)=>Math.round((v+b[i])/2));
+  const css=c=>`rgb(${c.join(',')})`;
+  const paint=()=>{
+    const body=solid(document.body)||solid(document.documentElement)||[251,247,239];
+    const head=solid(document.querySelector('header'))||body,foot=solid(document.querySelector('footer'))||body;
+    document.querySelectorAll('.view').forEach(v=>{
+      const secs=[...v.children].filter(e=>e.tagName==='SECTION');
+      secs.forEach(s=>s.style.backgroundImage='');
+      const cols=secs.map(s=>solid(s)||body);
+      secs.forEach((s,i)=>{
+        const prev=i?cols[i-1]:head,next=i<secs.length-1?cols[i+1]:foot,cur=cols[i];
+        const top=i?mix(prev,cur):prev,bot=i<secs.length-1?mix(cur,next):next;
+        s.style.backgroundImage=`linear-gradient(180deg,${css(top)} 0%,${css(cur)} 38%,${css(cur)} 62%,${css(bot)} 100%)`;
+      });
+    });
+  };
+  paint();matchMedia('(prefers-color-scheme: dark)').addEventListener('change',paint);
+})();
 </script>
 </body>
 </html>
