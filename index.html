@@ -134,6 +134,7 @@ html.nos{overflow:hidden}
 .map .pin{position:relative;background:var(--card);border-radius:12px;padding:12px 16px;box-shadow:0 10px 30px #0003;text-align:center}
 nav a:focus-visible,button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
 .view[hidden]{display:none}
+.sp-lk{color:inherit;font-weight:700;text-decoration:underline;text-decoration-color:var(--pink,#ff3d8b);text-underline-offset:3px;text-decoration-thickness:2px}.sp-lk:hover{color:var(--pink,#ff3d8b)}
 /* Animações */
 .btn,.pyr button,nav a{position:relative;overflow:hidden}
 .rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);pointer-events:none;animation:rip .6s ease-out forwards}
@@ -538,7 +539,7 @@ const fotos={2:'at-02.jpg',11:'at-11.jpg',18:'at-18.jpg',37:'at-37.jpg',47:'at-4
 document.getElementById('roster').innerHTML=plantel.map(([n,a])=>`<div class="ath"><div class="pic">${fotos[n]?`<img src="img/${fotos[n]}" alt="${a}, número ${n}" loading="lazy">`:`<span>${n}</span>`}</div><div class="nm"><b>${n}</b><span>${a}${pos[n]?`<small>${pos[n]}</small>`:''}</span></div></div>`).join('');
 
 const sps=[
- {t:1,n:"Godmota",img:"godmota.png",inv:1,url:"https://www.instagram.com/godmota/",s:"Streamer · Twitch e Instagram",d:"Godmota é o Henrique Mota, criador de conteúdo e streamer português com transmissões em direto na Twitch (twitch.tv/godmota) e uma comunidade de quase 30 mil seguidores no Instagram. Em 2025 juntou-se ao Factos como patrocinador e tem sido um apoio importante para a equipa dentro e fora da areia."},
+ {t:1,n:"Godmota",img:"godmota.png",inv:1,url:"https://www.instagram.com/godmota/",lk:{t:"na Twitch",u:"https://www.twitch.tv/godmota"},s:"Streamer · Twitch e Instagram",d:"Godmota é o Henrique Mota, criador de conteúdo e streamer português com transmissões em direto na Twitch e uma comunidade de quase 30 mil seguidores no Instagram. Em 2025 juntou-se ao Factos como patrocinador e tem sido um apoio importante para a equipa dentro e fora da areia."},
  {t:2,n:"Marçal",img:"marcal.svg",url:"https://marcal.pt/pt/",s:"Decoração de interiores · Porto, desde 1948",d:"A Marçal é uma marca portuguesa, sediada no Porto, que fabrica varões e calhas para cortinas e outros produtos de decoração de interiores desde 1948. Hoje desenha soluções para cortinas, escadas e casas de banho, com a assinatura Home Decor Products."},
  {t:2,n:"For Great Events",img:"fge.png",url:"https://www.forgreatevents.com/",s:"Produção de eventos 360º · Matosinhos",d:"A For Great Events é uma empresa de Matosinhos especializada em produção de eventos 360º: cria, planeia e produz eventos à medida, do conceito à execução final. Trata de som, luz, palco, audiovisuais e cenografia, e trabalha em eventos corporativos, desportivos e grandes produções."},
  {t:3,n:"Bravifaster",txt:1,s:"Comércio automóvel · Vila Nova de Gaia",sub:"Automóveis · Importação",d:"A Bravifaster é uma empresa de Vila Nova de Gaia dedicada ao comércio de veículos automóveis ligeiros, incluindo a importação de automóveis. Está no mercado há cerca de três anos."},
@@ -551,7 +552,8 @@ let lastBtn=null;
 const openSp=(i,b)=>{const p=sps[i];lastBtn=b;
   const im=document.getElementById('sp-img');im.hidden=!!p.txt;if(!p.txt){im.src='img/'+p.img;im.style.filter=p.inv?'brightness(0) invert(1)':''}
   let wm=document.querySelector('.sp-logo .wm');if(!wm){wm=document.createElement('span');wm.className='wm';im.after(wm)}wm.innerHTML=p.txt?logoHtml(p).replace(/^<span class="wm">|<\/span>$/g,''):'';wm.hidden=!p.txt;
-  document.getElementById('sp-t').textContent=p.n;document.getElementById('sp-s').textContent=p.s;document.getElementById('sp-d').textContent=p.d;
+  document.getElementById('sp-t').textContent=p.n;document.getElementById('sp-s').textContent=p.s;const spd=document.getElementById('sp-d');spd.textContent=p.d;
+  if(p.lk&&p.d.includes(p.lk.t)){const i=p.d.indexOf(p.lk.t),a=document.createElement('a');a.href=p.lk.u;a.target='_blank';a.rel='noopener';a.textContent=p.lk.t;a.className='sp-lk';spd.textContent='';spd.append(p.d.slice(0,i),a,p.d.slice(i+p.lk.t.length));}
   document.getElementById('sp-a').innerHTML=p.url?`<a class="btn" href="${p.url}" target="_blank" rel="noopener">${p.url.includes('instagram.com')?'Ver no Instagram':'Visitar o site'}</a>`:'';
   ov.hidden=false;document.getElementById('sp-x').focus();};
 const closeSp=()=>{ov.hidden=true;lastBtn&&lastBtn.focus()};
